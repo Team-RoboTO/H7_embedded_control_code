@@ -8,3 +8,11 @@ solution:
       optimize: debug
   projects:
     - project: COD_H7_Template.cproject.yml
+  executes:
+    - execute: GenerateTelemetryMetadata
+      run: python $input(0)$
+      always:
+      input:
+        - generate_telemetry_metadata.py
+      output:
+        - ../telemetry.g.c

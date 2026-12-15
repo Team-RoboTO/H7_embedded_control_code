@@ -113,5 +113,22 @@ Finally, look through:
 This project is based on [COD-H7](https://github.com/GrassFanWang/COD-H7-Template) by GrassFan_Wang, licensed under the MIT License.
 Our modifications are also released under the MIT License. See [LICENSE](LICENSE).
 
+### Telemetry metadata (Keil)
 
+Initialize the shared library and install its generator dependency:
 
+```sh
+git submodule update --init
+python -m pip install -r telemetry/requirements.txt
+```
+
+Use Python 3.10+ and make `python` available on the IDE's `PATH`. In Keil Studio,
+activate the solution environment so `armclang` is on `PATH`, then build
+`MDK-ARM/COD_H7_Template.csolution.yml` as an application (do not use `cbuild
+--context`, which skips solution hooks). In µVision, use **Build** or **Rebuild**
+with Arm Compiler 6; the pre-build step uses that compiler's system include path.
+
+Both builds generate `telemetry.g.c` in the repository root. Add `TELEMETRY_READ`
+or `TELEMETRY_READ_WRITE` to globals in application sources listed in the µVision
+project (or in headers included by those sources). The UART and task setup are
+separate from this build integration.
