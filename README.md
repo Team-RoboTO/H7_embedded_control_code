@@ -115,15 +115,21 @@ Our modifications are also released under the MIT License. See [LICENSE](LICENSE
 
 ### Telemetry metadata (Keil)
 
-Initialize the shared library and install its generator dependency:
+Initialize the shared library:
 
 ```sh
 git submodule update --init
-python -m pip install -r telemetry/requirements.txt
 ```
 
-Use Python 3.10+ and make `python` available on the IDE's `PATH`. In Keil Studio,
-activate the solution environment so `armclang` is on `PATH`, then build
+Use Python 3.10+ with `venv` and `ensurepip`, with `python` on the IDE's `PATH`.
+The first build needs a writable checkout and access to a package index or a local
+wheel cache. It creates `.telemetry-venv` in the repository root and installs
+hash-verified wheels from `MDK-ARM/telemetry-requirements.lock`. Later builds reuse
+the environment offline while the Python installation and lockfile are unchanged.
+Keep the lockfile in sync with `telemetry/requirements.txt`. Delete `.telemetry-venv`
+to reset the setup. Don't share this executable cache across untrusted checkouts.
+
+In Keil Studio, activate the solution environment so `armclang` is on `PATH`, then build
 `MDK-ARM/COD_H7_Template.csolution.yml` as an application (do not use `cbuild
 --context`, which skips solution hooks). In µVision, use **Build** or **Rebuild**
 with Arm Compiler 6; the pre-build step uses that compiler's system include path.
