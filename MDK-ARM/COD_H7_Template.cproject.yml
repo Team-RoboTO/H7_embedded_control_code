@@ -88,6 +88,9 @@ project:
         - file: ../telemetry/telemetry.c
         - file: ../telemetry/telemetry.h
         - file: ../telemetry.g.c
+          del-path:
+            # The generated file needs the library's telemetry.h.
+            - ../Components/Device/Inc
     - group: Application/User/Core
       files:
         - file: ../Core/Src/main.c
