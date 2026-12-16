@@ -41,7 +41,6 @@ JLinkSettings.ini
 variables.csv
 
 # Python environments and bytecode.
-/.telemetry-venv/
 .venv/
 venv/
 __pycache__/
