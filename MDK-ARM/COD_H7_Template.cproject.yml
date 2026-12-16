@@ -9,7 +9,6 @@ project:
       processor:
         fpu: dp
       add-path:
-        - ../telemetry
         - ../Core/Inc
         - ../Drivers/STM32H7xx_HAL_Driver/Inc
         - ../Drivers/STM32H7xx_HAL_Driver/Inc/Legacy
@@ -83,14 +82,6 @@ project:
   linker:
     - script: COD_H7_Template/COD_H7_Template.sct
   groups:
-    - group: Telemetry
-      files:
-        - file: ../telemetry/telemetry.c
-        - file: ../telemetry/telemetry.h
-        - file: ../telemetry.g.c
-          del-path:
-            # The generated file needs the library's telemetry.h.
-            - ../Components/Device/Inc
     - group: Application/User/Core
       files:
         - file: ../Core/Src/main.c
