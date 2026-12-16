@@ -26,6 +26,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "SEGGER_SYSVIEW_FreeRTOS.h"
+#include "usart.h"
 
 /* USER CODE END Includes */
 
@@ -69,6 +70,9 @@ osStaticThreadDef_t Start_Shooting_TaskControlBlock;
 osThreadId Start_UI_TaskHandle;
 uint32_t Start_UI_TaskBuffer[ 2048 ];
 osStaticThreadDef_t Start_UI_TaskControlBlock;
+osThreadId Start_Telemetry_TaskHandle;
+uint32_t Start_Telemetry_TaskBuffer[ 2048 ];
+osStaticThreadDef_t Start_Telemetry_TaskControlBlock;
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN FunctionPrototypes */
@@ -82,6 +86,7 @@ void Gimbal_Task(void const * argument);
 void USB_MiniPC_Task(void const * argument);
 void Shooting_Task(void const * argument);
 void UI_Task(void const * argument);
+void TelemetryStmTaskSend(void const * argument);
 
 extern void MX_USB_DEVICE_Init(void);
 void MX_FREERTOS_Init(void); /* (MISRA C 2004 rule 8.1) */
@@ -185,6 +190,10 @@ void MX_FREERTOS_Init(void) {
   /* definition and creation of Start_UI_Task */
   osThreadStaticDef(Start_UI_Task, UI_Task, osPriorityLow, 0, 2048, Start_UI_TaskBuffer, &Start_UI_TaskControlBlock);
   Start_UI_TaskHandle = osThreadCreate(osThread(Start_UI_Task), NULL);
+
+  /* definition and creation of Start_Telemetry_Task */
+  osThreadStaticDef(Start_Telemetry_Task, TelemetryStmTaskSend, osPriorityIdle, 0, 2048, Start_Telemetry_TaskBuffer, &Start_Telemetry_TaskControlBlock);
+  Start_Telemetry_TaskHandle = osThreadCreate(osThread(Start_Telemetry_Task), (void*) &huart7);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -318,6 +327,24 @@ __weak void UI_Task(void const * argument)
     osDelay(1);
   }
   /* USER CODE END UI_Task */
+}
+
+/* USER CODE BEGIN Header_TelemetryStmTaskSend */
+/**
+* @brief Function implementing the Start_Telemetry_Task thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_TelemetryStmTaskSend */
+__weak void TelemetryStmTaskSend(void const * argument)
+{
+  /* USER CODE BEGIN TelemetryStmTaskSend */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END TelemetryStmTaskSend */
 }
 
 /* Private application code --------------------------------------------------*/
